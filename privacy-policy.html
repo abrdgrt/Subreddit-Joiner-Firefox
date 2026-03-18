@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subreddits Auto Joiner | StateSpeed Solutions</title>
+    <meta name="description"
+        content="Bulk join Reddit subreddits with anti-detection delays. Paste a list or extract links from any page. Free Chrome extension from StateSpeed Solutions.">
+    <meta name="keywords"
+        content="reddit extension, subreddit joiner, bulk join subreddits, Chrome extension, reddit automation, subreddit subscribe, reddit tools">
+    <meta name="author" content="StateSpeed Solutions">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://statespeed.solutions/subreddits-auto-joiner/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://statespeed.solutions/subreddits-auto-joiner/">
+    <meta property="og:title" content="Subreddits Auto Joiner | Bulk Join Reddit Communities">
+    <meta property="og:description"
+        content="Free Chrome extension to bulk join Reddit subreddits with smart anti-detection delays. Paste a list or extract links from any page.">
+    <meta property="og:site_name" content="StateSpeed Solutions">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Subreddits Auto Joiner | Chrome Extension">
+    <meta name="twitter:description"
+        content="Free Chrome extension — bulk join hundreds of Reddit subreddits with randomized delays, session recovery, and retry failed.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Subreddits Auto Joiner",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Chrome",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Bulk join Reddit subreddits with anti-detection delays. Paste a list or extract links from any page.",
+        "author": { "@type": "Organization", "name": "StateSpeed Solutions", "url": "https://statespeed.solutions" }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://statespeed.solutions/" },
+            { "@type": "ListItem", "position": 2, "name": "Chrome Extensions", "item": "https://statespeed.solutions/#extensions" },
+            { "@type": "ListItem", "position": 3, "name": "Subreddits Auto Joiner" }
+        ]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #111118;
+            --bg-card: #16161f;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --accent: #FF4500;
+            --accent-hover: #e03d00;
+            --accent-glow: rgba(255, 69, 0, 0.3);
+            --border: rgba(255, 255, 255, 0.08);
+            --gradient-text: linear-gradient(135deg, #FF6B35, #FF4500);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            background: rgba(10, 10, 15, 0.9);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-left: 32px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 120px 40px 80px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-icon {
+            font-size: 80px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--accent);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .cta-button:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px var(--accent-glow);
+        }
+
+        /* Features Grid */
+        .features {
+            padding: 80px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .section-heading {
+            font-size: 36px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.2s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 80px 40px;
+            background: var(--bg-secondary);
+        }
+
+        .steps {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .step {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .step-content h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .step-content p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Privacy Policy */
+        .privacy {
+            padding: 80px 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .privacy-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 48px;
+        }
+
+        .privacy h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .privacy .last-updated {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+
+        .privacy h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 32px 0 16px;
+            color: var(--accent);
+        }
+
+        .privacy p,
+        .privacy ul {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+
+        .privacy ul {
+            padding-left: 24px;
+        }
+
+        .privacy li {
+            margin-bottom: 8px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .copyright a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 16px 20px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .hero {
+                padding: 80px 20px 60px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .features,
+            .how-it-works,
+            .privacy {
+                padding: 60px 20px;
+            }
+
+            .privacy-content {
+                padding: 32px 24px;
+            }
+
+            .step {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="https://statespeed.solutions" class="logo">
+            <span>StateSpeed</span> Solutions
+        </a>
+        <nav>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#privacy">Privacy Policy</a>
+            <a href="https://statespeed.solutions">← Back to Main</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-icon">🚀</div>
+            <h1>Subreddits Auto Joiner</h1>
+            <p>Bulk join hundreds of Reddit subreddits in one session with smart anti-detection delays. Paste a list or
+                extract links from any page.</p>
+            <a href="#" class="cta-button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0zm0 22C6.5 22 2 17.5 2 12S6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z" />
+                    <path
+                        d="M12 6c-3.3 0-6 2.7-6 6s2.7 6 6 6 6-2.7 6-6-2.7-6-6-6zm0 10c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4z" />
+                </svg>
+                Add to Chrome — Free
+            </a>
+        </section>
+
+        <section id="features" class="features">
+            <p class="section-title">Features</p>
+            <h2 class="section-heading">Join Subreddits at Scale</h2>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>Bulk Join</h3>
+                    <p>Paste 10, 50, or 500+ subreddits and join them all in one session. Accepts names, r/ prefixes,
+                        or full Reddit URLs.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Anti-Detection Delays</h3>
+                    <p>Three speed presets with randomized intervals — Slow (7–14s), Normal (4–8s), or Fast (2–4.5s) —
+                        to keep your account safe.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔗</div>
+                    <h3>Extract from Page</h3>
+                    <p>Browse any Reddit page (wikis, recommendations, lists) and pull every subreddit link with one
+                        click. No manual copying.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⏯️</div>
+                    <h3>Pause / Resume / Stop</h3>
+                    <p>Full control at any time. Pause the queue, grab a coffee, come back and resume exactly where you
+                        left off.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>Session Recovery</h3>
+                    <p>Closed the popup or browser mid-job? Reopen the extension and hit "Continue Remaining" to pick
+                        up right where you stopped.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Live Progress & History</h3>
+                    <p>Real-time progress bar, color-coded activity log, completion stats, and a full job history with
+                        retry and continue actions.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="how-it-works">
+            <p class="section-title">How It Works</p>
+            <h2 class="section-heading">Simple, Fast, Safe</h2>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Paste Your Subreddits</h3>
+                        <p>Type or paste subreddit names into the popup — one per line. Accepts r/AskReddit, full URLs,
+                            or just the name. Or click "Extract from Page" to pull them from any webpage.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Pick Your Speed</h3>
+                        <p>Choose Slow, Normal, or Fast. Each preset uses randomized delays between joins to mimic
+                            natural browsing behavior.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Hit Start</h3>
+                        <p>The extension opens a worker tab, navigates to each subreddit, and clicks the Join button
+                            automatically. Watch progress in real time.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Review Results</h3>
+                        <p>When done, see your stats — how many joined, already a member, or failed. Retry any
+                            failures with one click.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="privacy" class="privacy">
+            <div id="privacy-policy" class="privacy-content">
+                <h2>Privacy Policy</h2>
+                <p class="last-updated">Last updated: February 2026</p>
+
+                <h3>What Data We Collect</h3>
+                <p>Subreddits Auto Joiner stores the following data locally on your device:</p>
+                <ul>
+                    <li>User preferences (speed setting, textarea input text)</li>
+                    <li>Job queue, progress, and results for the current session</li>
+                    <li>Job history (up to 50 past sessions) for your reference</li>
+                    <li>A list of successfully joined subreddits</li>
+                </ul>
+
+                <h3>How Data Is Stored</h3>
+                <p>All data is stored locally using Chrome's storage.local API. No data is transmitted to external
+                    servers. Your information never leaves your device.</p>
+
+                <h3>Data Sharing</h3>
+                <p>We do not collect, transmit, or share any user data with third parties. The extension operates
+                    entirely within your browser and makes no external network requests.</p>
+
+                <h3>Analytics</h3>
+                <p>This extension does not include any analytics, tracking pixels, or telemetry. We cannot see how you
+                    use the extension.</p>
+
+                <h3>Permissions Explained</h3>
+                <ul>
+                    <li><strong>activeTab</strong> — Extract subreddit links from the page you're currently viewing</li>
+                    <li><strong>tabs</strong> — Create and manage a worker tab for navigating to subreddit pages</li>
+                    <li><strong>scripting</strong> — Inject content scripts to detect page state and click the Join
+                        button</li>
+                    <li><strong>storage</strong> — Save job progress, settings, and history locally on your device</li>
+                    <li><strong>host permissions (reddit.com)</strong> — Navigate to and interact with Reddit subreddit
+                        pages</li>
+                </ul>
+
+                <h3>Contact</h3>
+                <p>For privacy questions or concerns, contact us at <a href="mailto:support@statespeed.solutions"
+                        style="color: var(--accent);">support@statespeed.solutions</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-logo">
+            <span
+                style="background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">StateSpeed</span>
+            Solutions
+        </div>
+        <div class="footer-links">
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#privacy">Privacy Policy</a>
+            <a href="https://statespeed.solutions">Main Website</a>
+        </div>
+        <p class="copyright">
+            © 2026 <a href="https://statespeed.solutions">StateSpeed Solutions</a>. All rights reserved.
+        </p>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reddit Joiner</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <img src="icons/icon128.png" style="width: 28px; height: 28px">
+                <h1>Reddit Joiner</h1>
+            </div>
+            <span class="version">v1.0</span>
+        </header>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <label for="subreddit-input">Subreddits to Join</label>
+            <textarea id="subreddit-input"
+                placeholder="Enter subreddits — one per line&#10;&#10;Accepts: r/AskReddit, /r/funny, https://reddit.com/r/pics, or just pics"
+                rows="6"></textarea>
+            <div class="input-actions">
+                <button id="btn-extract" class="btn btn-secondary" title="Extract subreddit links from the current tab">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                    </svg>
+                    Extract from Page
+                </button>
+                <span id="sub-count" class="sub-count">0 subreddits</span>
+            </div>
+        </section>
+
+        <!-- Settings -->
+        <section class="settings-section">
+            <div class="setting-row">
+                <label for="speed-select">Speed</label>
+                <select id="speed-select">
+                    <option value="slow">🐢 Slow (7-14s)</option>
+                    <option value="normal" selected>⚡ Normal (4-8s)</option>
+                    <option value="fast">🚀 Fast (2-4.5s)</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Controls -->
+        <section class="controls-section">
+            <button id="btn-start" class="btn btn-primary btn-large">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="5,3 19,12 5,21" />
+                </svg>
+                Start Joining
+            </button>
+            <button id="btn-pause" class="btn btn-warning" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="6" y="4" width="4" height="16" />
+                    <rect x="14" y="4" width="4" height="16" />
+                </svg>
+                Pause
+            </button>
+            <button id="btn-stop" class="btn btn-danger" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                </svg>
+                Stop
+            </button>
+        </section>
+
+        <!-- Progress -->
+        <section id="progress-section" class="progress-section hidden">
+            <div class="progress-header">
+                <span id="progress-text">0 / 0</span>
+                <span id="progress-percent">0%</span>
+            </div>
+            <div class="progress-bar-track">
+                <div id="progress-bar" class="progress-bar-fill"></div>
+            </div>
+            <div id="status-text" class="status-text">Ready</div>
+        </section>
+
+        <!-- Log -->
+        <section id="log-section" class="log-section hidden">
+            <div class="log-header">
+                <h3>Activity Log</h3>
+                <div class="log-actions">
+                    <button id="btn-copy-log" class="btn btn-ghost btn-small" title="Copy log">📋 Copy</button>
+                    <button id="btn-download-log" class="btn btn-ghost btn-small" title="Download log">💾 Save</button>
+                    <button id="btn-clear-log" class="btn btn-ghost btn-small" title="Clear log">🗑️ Clear</button>
+                </div>
+            </div>
+            <div id="log-entries" class="log-entries"></div>
+        </section>
+
+        <!-- Stats Summary (shown after completion) -->
+        <section id="stats-section" class="stats-section hidden">
+            <div class="stat-card stat-joined">
+                <span class="stat-num" id="stat-joined">0</span>
+                <span class="stat-label">Joined</span>
+            </div>
+            <div class="stat-card stat-already">
+                <span class="stat-num" id="stat-already">0</span>
+                <span class="stat-label">Already In</span>
+            </div>
+            <div class="stat-card stat-failed">
+                <span class="stat-num" id="stat-failed">0</span>
+                <span class="stat-label">Failed</span>
+            </div>
+        </section>
+
+        <!-- Continue Remaining (shown when job was interrupted) -->
+        <section id="continue-section" class="retry-section hidden">
+            <button id="btn-continue" class="btn btn-primary btn-large" style="width:100%">
+                ▶ Continue Remaining
+            </button>
+        </section>
+
+        <!-- Retry Failed -->
+        <section id="retry-section" class="retry-section hidden">
+            <button id="btn-retry" class="btn btn-warning btn-large" style="width:100%">
+                🔄 Retry Failed
+            </button>
+        </section>
+
+        <!-- History -->
+        <section class="history-toggle-section">
+            <button id="btn-history" class="btn btn-secondary" style="width:100%">
+                📜 View Job History
+            </button>
+        </section>
+
+        <section id="history-section" class="history-section hidden">
+            <div class="log-header">
+                <h3>Job History</h3>
+                <button id="btn-clear-history" class="btn btn-ghost btn-small" title="Clear history">🗑️ Clear</button>
+            </div>
+            <div id="history-entries" class="history-entries">
+                <div class="history-empty">No past jobs yet</div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
